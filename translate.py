@@ -26,7 +26,11 @@ def load_model():
         )
 
     print("Loading TildeOpen-30b weights...")
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, use_fast=False)
+    tokenizer = AutoTokenizer.from_pretrained(
+        MODEL_NAME, 
+        use_fast=False, 
+        local_files_only=True,
+    )
 
     quantization_config = BitsAndBytesConfig(
         load_in_4bit=True,
@@ -41,11 +45,12 @@ def load_model():
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_NAME,
         quantization_config=quantization_config,
-        torch_dtype=torch.bfloat16,
+        dtype=torch.bfloat16,
         device_map="auto",
         max_memory=max_memory,
         offload_folder=OFFLOAD_FOLDER,
         offload_state_dict=True,
+        local_files_only=True,
     )
     model.eval()
 
