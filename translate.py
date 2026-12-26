@@ -6,6 +6,7 @@ from accelerate.utils import get_max_memory
 
 
 MODEL_NAME = "TildeAI/TildeOpen-30b"
+MODEL_REVISION = "d7c7cb6bd73907ec9ac1467cf85a3ea64429438a"
 GPU_MAX_MEMORY = "22GiB"
 OFFLOAD_FOLDER = "./offload"
 
@@ -27,7 +28,8 @@ def load_model():
 
     print("Loading TildeOpen-30b weights...")
     tokenizer = AutoTokenizer.from_pretrained(
-        MODEL_NAME, 
+        MODEL_NAME,
+        revision=MODEL_REVISION,
         use_fast=False, 
         local_files_only=True,
     )
@@ -44,6 +46,7 @@ def load_model():
 
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_NAME,
+        revision=MODEL_REVISION,
         quantization_config=quantization_config,
         dtype=torch.bfloat16,
         device_map="auto",
